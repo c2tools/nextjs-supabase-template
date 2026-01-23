@@ -25,7 +25,7 @@ export default function Home() {
     try {
       setLoading(true);
       setError(null);
-      const res = await fetch('/api/notes');
+      const res = await fetch('/.netlify/functions/notes');
       const data = await res.json();
 
       if (!res.ok) {
@@ -45,7 +45,7 @@ export default function Home() {
     if (!newNote.trim()) return;
 
     try {
-      const res = await fetch('/api/notes', {
+      const res = await fetch('/.netlify/functions/notes', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ content: newNote }),
@@ -65,7 +65,7 @@ export default function Home() {
 
   async function deleteNote(id: number) {
     try {
-      const res = await fetch(`/api/notes?id=${id}`, { method: 'DELETE' });
+      const res = await fetch(`/.netlify/functions/notes?id=${id}`, { method: 'DELETE' });
 
       if (!res.ok) {
         const data = await res.json();
