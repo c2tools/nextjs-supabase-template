@@ -1,6 +1,6 @@
 # Next.js + Turso Notes App
 
-A simple notes app powered by Next.js and Turso SQLite database. This template demonstrates CRUD operations using Turso's HTTP API.
+A simple notes app powered by Next.js and Turso SQLite database. This template demonstrates CRUD operations using Turso's HTTP API and is configured for AWS Lambda deployment.
 
 ## Features
 
@@ -9,6 +9,7 @@ A simple notes app powered by Next.js and Turso SQLite database. This template d
 - **CRUD operations** - Create, Read, Delete notes
 - **Tailwind CSS** styling with dark mode support
 - **shadcn/ui** components
+- **AWS Lambda ready** via OpenNext
 
 ## Getting Started
 
@@ -43,46 +44,39 @@ pnpm dev
 
 Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-## How It Works
-
-### Database Helper (`lib/turso.ts`)
-
-Uses Turso's HTTP API v2/pipeline endpoint with pure `fetch`:
-
-```typescript
-const response = await fetch(`${TURSO_URL}/v2/pipeline`, {
-  method: 'POST',
-  headers: {
-    'Authorization': `Bearer ${TURSO_TOKEN}`,
-    'Content-Type': 'application/json',
-  },
-  body: JSON.stringify({
-    requests: [
-      { type: 'execute', stmt: { sql, args } },
-      { type: 'close' }
-    ]
-  })
-});
-```
-
-### API Routes (`app/api/notes/route.ts`)
+## API Routes
 
 - `GET /api/notes` - List all notes
-- `POST /api/notes` - Create a new note
+- `POST /api/notes` - Create a new note (`{ content: string }`)
 - `DELETE /api/notes?id=X` - Delete a note
 
-## Deploying to Netlify
+## Deployment
 
-1. Push to GitHub
-2. Connect to Netlify
-3. Add environment variables in Netlify dashboard:
-   - `TURSO_URL`
-   - `TURSO_TOKEN`
-4. Deploy
+### Deploy to AWS Lambda (via Rebyte)
+
+This template is pre-configured for Lambda deployment:
+
+```bash
+# Build for Lambda
+pnpm build:lambda
+
+# Deploy
+rebyte deploy
+```
+
+Required environment variables in production:
+- `TURSO_URL` - Your Turso database URL (https:// format)
+- `TURSO_TOKEN` - Your Turso auth token
+
+### Configuration Files
+
+- `next.config.ts` - Uses `output: 'standalone'` for Lambda
+- `open-next.config.ts` - OpenNext configuration for AWS Lambda streaming
 
 ## Tech Stack
 
 - [Next.js](https://nextjs.org) - React framework
 - [Turso](https://turso.tech) - SQLite database
+- [OpenNext](https://opennext.js.org) - Lambda deployment
 - [Tailwind CSS](https://tailwindcss.com) - Styling
 - [shadcn/ui](https://ui.shadcn.com) - UI components

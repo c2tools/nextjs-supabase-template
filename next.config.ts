@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  output: 'export',
+  // Use standalone output for Lambda deployment
+  output: "standalone",
 };
 
 export default nextConfig;
